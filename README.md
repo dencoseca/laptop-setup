@@ -315,13 +315,15 @@ source "$HOME/.zshrc"
 
 ## 7. Node tooling
 
-Install [Vite+](https://viteplus.dev/) to manage Node and project package
-managers. This comes after the shell configuration because the installer adds
-its environment to the existing `~/.zshrc`, which the previous step replaces:
+Install [Vite+](https://formulae.brew.sh/formula/vite-plus) with Homebrew
+to manage Node and project package managers.
 
 ```shell
-curl -fsSL https://vite.plus | bash
+brew install vp
+vp
 ```
+
+Follow the first-run prompts to configure your shell, then open a new terminal.
 
 ## 8. Git configuration
 
