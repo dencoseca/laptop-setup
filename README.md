@@ -124,7 +124,7 @@ brew install --cask \
   meetingbar \
   mos \
   rectangle \
-  ghostty \
+  rex-app \
   signal \
   t3-code
 ```
@@ -239,71 +239,6 @@ disabled = true
 
 [gcloud]
 disabled = true
-EOF
-```
-
-Configure Ghostty:
-
-```shell
-mkdir -p "$HOME/.config/ghostty"
-
-cat > "$HOME/.config/ghostty/config.ghostty" <<'EOF'
-font-family = JetBrains Mono
-font-size = 13
-font-thicken = true
-font-thicken-strength = 24
-adjust-cell-height = 4%
-
-background = #000000
-foreground = #E7E5EB
-background-opacity = 1.0
-cursor-color = #B7AEFF
-cursor-text = #000000
-cursor-style = bar
-cursor-style-blink = true
-selection-background = #2B2933
-selection-foreground = #FFFFFF
-
-palette = 0=#000000
-palette = 1=#FF6B6B
-palette = 2=#A7E46B
-palette = 3=#F6C85F
-palette = 4=#7AA2F7
-palette = 5=#D89CFF
-palette = 6=#55DDE0
-palette = 7=#E7E5EB
-palette = 8=#69676F
-palette = 9=#FF8787
-palette = 10=#B9F27C
-palette = 11=#FFD975
-palette = 12=#8FB3FF
-palette = 13=#FF8AD8
-palette = 14=#72E6E6
-palette = 15=#FFFFFF
-
-window-padding-x = 22
-window-padding-y = 8
-window-padding-balance = false
-window-padding-color = background
-window-width = 120
-window-height = 40
-
-macos-titlebar-style = tabs
-macos-window-buttons = visible
-window-theme = dark
-window-title-font-family = JetBrains Mono
-
-split-divider-color = #242428
-unfocused-split-opacity = 0.92
-
-shell-integration = detect
-window-inherit-working-directory = true
-tab-inherit-working-directory = true
-split-inherit-working-directory = true
-
-mouse-hide-while-typing = true
-cursor-click-to-move = true
-scrollback-limit = 104857600
 EOF
 ```
 
