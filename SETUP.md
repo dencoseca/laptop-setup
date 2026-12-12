@@ -1,5 +1,8 @@
 # Set up this Mac
 
+Assume a factory-fresh Mac with only the owner's account, the coding agent,
+and this repo in place.
+
 ## Ask the owner
 
 Confirm the Git name and email for this Mac. Ask which App Store apps they
@@ -7,10 +10,9 @@ want (Amphetamine, Bear, Bitwarden, Things, NordVPN) and what to skip from the
 [Brewfile](Brewfile) or [macOS preferences](#apply-macos-preferences). Use any
 choices already supplied throughout installation, configuration, and verification.
 
-Work as the owner in Zsh. Copy files from [config/](config/) to matching paths
-under `~`, creating directories as needed. Merge with existing settings and
-ask before replacing a conflicting customization. Leave passwords and system
-dialogs to the owner while continuing independent steps.
+Work as the owner in Zsh. As each step calls for a file from [config/](config/),
+copy it to the matching path under `~`, creating directories as needed. Leave
+passwords and system dialogs to the owner while continuing independent steps.
 
 ## Install tools and apps
 
@@ -18,24 +20,23 @@ dialogs to the owner while continuing independent steps.
    `xcode-select --install` and wait for installation to finish.
 2. Install [Homebrew](https://docs.brew.sh/Installation) if missing. Apply
    [the login profile](config/.zprofile) and load Homebrew into the current shell.
-3. Check for apps already installed outside Homebrew, including the agent itself.
-   If you find any or the owner skipped items, omit those entries from a temporary
-   copy of the Brewfile. Run `brew bundle install --no-upgrade --file=<path>`
-   with the selected Brewfile.
+3. Omit any items the owner skipped and any apps installed to run this setup
+   (including the coding agent and its host app) from a temporary copy of the
+   Brewfile.
+   Run `brew bundle install --no-upgrade --file=<path>` with the selected Brewfile.
 
 ## Configure the shell and tools
 
-- **Zsh.** Install [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) unattended
-  if missing, preserving the existing shell config. Read `plugins=(...)` in
-  [.zshrc](config/.zshrc). Use bundled or installed plugins directly. For each
+- **Zsh.** Install [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) unattended.
+  Read `plugins=(...)` in [.zshrc](config/.zshrc). Use bundled plugins directly. For each
   missing plugin, follow its official GitHub instructions for Oh My Zsh.
   Apply `.zshrc` and [starship.toml](config/.config/starship.toml), omitting
   initialization for skipped tools from the local copy. Create `~/Developer/repos`
   for the `repos` alias and `~/.hushlogin` for quiet logins.
 - **Node.** Run `vp` after applying the shell config and complete its first-run setup.
 - **Docker.** Apply [config.json](config/.docker/config.json) for Colima, the
-  Homebrew CLI plugins, and Keychain credentials. Preserve existing credential
-  and context entries. Set `~/.docker/config.json` permissions to `600`.
+  Homebrew CLI plugins, and Keychain credentials. Set `~/.docker/config.json`
+  permissions to `600`.
 - **Git.** Apply [.gitconfig](config/.gitconfig) and [.gitignore](config/.gitignore).
   Set `user.name` and `user.email` with `git config --global` using the owner's choices.
 
